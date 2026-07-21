@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gold: #C9A227;
+  --gold-light: #E2C45A;
+  --gold-dark: #9B7A0E;
+  --black: #080808;
+  --black-2: #111111;
+  --black-3: #1a1a1a;
+  --black-4: #222222;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--black);
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Cormorant Garamond', serif;
+  }
+}
+
+@layer components {
+  .gold-text {
+    color: var(--gold);
+  }
+
+  .gold-border {
+    border-color: var(--gold);
+  }
+
+  .section-title {
+    @apply font-serif text-4xl md:text-5xl font-bold tracking-wide;
+    font-family: 'Cormorant Garamond', serif;
+    color: #fff;
+  }
+
+  .section-title span {
+    color: var(--gold);
+  }
+
+  .gold-divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .gold-btn {
+    @apply px-8 py-3 font-medium tracking-widest uppercase text-sm transition-all duration-300;
+    background: var(--gold);
+    color: #000;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 0.15em;
+  }
+
+  .gold-btn:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 25px rgba(201, 162, 39, 0.3);
+  }
+
+  .outline-btn {
+    @apply px-8 py-3 font-medium tracking-widest uppercase text-sm transition-all duration-300 border;
+    border-color: var(--gold);
+    color: var(--gold);
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 0.15em;
+  }
+
+  .outline-btn:hover {
+    background: var(--gold);
+    color: #000;
+  }
+
+  .card-dark {
+    background: var(--black-3);
+    border: 1px solid rgba(201, 162, 39, 0.15);
+    transition: all 0.3s ease;
+  }
+
+  .card-dark:hover {
+    border-color: rgba(201, 162, 39, 0.5);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--black);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold-dark);
+  border-radius: 3px;
+}
+
+/* Gold triangle decoration */
+.triangle-gold {
+  width: 0;
+  height: 0;
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  border-bottom: 35px solid var(--gold);
+  opacity: 0.6;
+}
+
+/* Animated gradient text */
+.gradient-gold {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Section separator */
+.section-sep {
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  height: 1px;
+  width: 100%;
+  opacity: 0.3;
+}
+
+/* Overlay */
+.hero-overlay {
+  background: linear-gradient(135deg, rgba(8,8,8,0.95) 40%, rgba(8,8,8,0.6) 100%);
+}
+
+/* Player card status badge */
+.badge-signed {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  color: #000;
+  font-weight: 600;
+}
+
+.badge-trial {
+  background: rgba(201, 162, 39, 0.15);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+
+.badge-training {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #fff;
+}
+
+/* Navbar link */
+.nav-link {
+  @apply relative text-sm font-medium tracking-widest uppercase transition-colors duration-300;
+  font-family: 'Montserrat', sans-serif;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.75);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--gold);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Stats counter */
+.stat-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+
+/* Flag emoji sizing */
+.flag {
+  font-size: 1.5rem;
+}
