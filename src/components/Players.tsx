@@ -13,8 +13,8 @@ import YohouAxel from '../assets/images/signed_players/Yohou_Axel.jpeg';
 import NoeMoiseAtto from '../assets/images/signed_players/Noé-moise_Atto.jpeg';
 import MomoOuattara from '../assets/images/signed_players/Momo_Ouattara.jpeg';
 import StefenBosso from '../assets/images/signed_players/Stefen_Bosso.jpeg';
-import IvanMonin from '../assets/images/signed_players/Ivan.jpeg';
-import Israel from '../assets/images/signed_players/Israel.jpeg';
+import IvanMonin from '../assets/images/signed_players/ivan.jpeg';
+import Israel from '../assets/images/signed_players/israel.jpeg';
 
 // Ajouter ici les imports des nouveaux joueurs signés
 
