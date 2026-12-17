@@ -100,11 +100,11 @@ export default function Team() {
         {/* CEO featured */}
         <div className="mb-8 flex flex-col lg:flex-row gap-0 overflow-hidden border border-yellow-500/20 group"
           style={{ background: 'var(--black-3)' }}>
-          <div className="lg:w-80 h-64 lg:h-auto overflow-hidden cursor-pointer" onClick={() => setSelectedImage({ src: team[0].img, alt: team[0].name })}>
+          <div className="lg:w-80 h-64 sm:h-72 lg:h-auto bg-[#0a0a0a] flex items-center justify-center overflow-hidden cursor-pointer" onClick={() => setSelectedImage({ src: team[0].img, alt: team[0].name })}>
             <img
               src={team[0].img}
               alt={team[0].name}
-              className="w-full h-full object-cover object-top grayscale group-hover:grayscale-0 transition-all duration-700"
+              className="w-full h-full max-h-[420px] object-contain object-center grayscale group-hover:grayscale-0 transition-all duration-700"
             />
           </div>
           <div className="flex-1 p-8 lg:p-12">
@@ -142,11 +142,11 @@ export default function Team() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           {team.slice(1).map(({ name, role, icon: Icon, img, responsibilities }) => (
             <div key={name} className="card-dark overflow-hidden group">
-              <div className="h-48 overflow-hidden cursor-pointer" onClick={() => setSelectedImage({ src: img, alt: name })}>
+              <div className="h-60 sm:h-64 bg-[#0a0a0a] flex items-center justify-center overflow-hidden cursor-pointer" onClick={() => setSelectedImage({ src: img, alt: name })}>
                 <img
                   src={img}
                   alt={name}
-                  className="w-full h-full object-cover object-top grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+                  className="w-full h-full object-contain object-center grayscale group-hover:grayscale-0 transition-all duration-700"
                 />
               </div>
               <div className="p-5">

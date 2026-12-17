@@ -212,7 +212,7 @@ export default function Partnerships() {
               {/* IMAGE */}
 
               <div
-                className={`relative h-56 sm:h-64 overflow-hidden ${
+                className={`relative h-60 sm:h-64 lg:h-72 bg-[#0a0a0a] flex items-center justify-center overflow-hidden ${
                   club.img ? 'cursor-pointer' : ''
                 }`}
                 role={club.img ? 'button' : undefined}
@@ -251,7 +251,7 @@ export default function Partnerships() {
                       src={club.img}
                       alt={club.name}
                       loading="lazy"
-                      className="w-full h-full object-cover object-center grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
+                      className="w-full h-full object-contain object-center grayscale group-hover:grayscale-0 transition-all duration-700"
                     />
 
                     {/* IMAGE GRADIENT */}
@@ -260,7 +260,7 @@ export default function Partnerships() {
                       className="absolute inset-0 pointer-events-none"
                       style={{
                         background:
-                          'linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.05) 65%)',
+                          'linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 35%)',
                       }}
                     />
 

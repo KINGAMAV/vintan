@@ -123,17 +123,15 @@ export default function Hero() {
             <div className="relative mt-12 lg:hidden">
               <div className="absolute -inset-2 border border-[#C9A227]/20" />
 
-              <div className="relative h-64 sm:h-80 overflow-hidden">
+              <div className="relative bg-[#0a0a0a] overflow-hidden">
                 <img
                   src={NetworkImage}
                   alt="Vintana Agency international network"
-                  className="w-full h-full object-cover"
+                  className="w-full h-auto object-contain"
                   style={{ filter: 'grayscale(20%) contrast(1.1)' }}
                 />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
-
-                <div className="absolute bottom-0 left-0 right-0 p-5">
+                <div className="p-5 bg-[#0c0c0c] border-t border-[#C9A227]/20">
                   <div className="flex items-center gap-2 text-[#D8B84E] text-[10px] tracking-[0.2em] uppercase mb-2">
                     <Globe2 size={14} />
                     International Network
@@ -187,24 +185,22 @@ export default function Hero() {
 
           {/* Right image - Desktop */}
           <div className="hidden lg:block flex-shrink-0">
-            <div className="relative w-[310px] xl:w-[370px]">
+            <div className="relative w-[360px] xl:w-[420px]">
 
               {/* Gold frames */}
               <div className="absolute -inset-3 border border-[#C9A227]/30" />
               <div className="absolute -inset-6 border border-[#C9A227]/10" />
 
               {/* Image */}
-              <div className="relative h-[470px] overflow-hidden">
+              <div className="relative bg-[#0a0a0a] overflow-hidden">
                 <img
                   src={NetworkImage}
                   alt="Vintana Agency international network"
-                  className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                  className="w-full h-auto object-contain transition-transform duration-700"
                   style={{ filter: 'grayscale(20%) contrast(1.1)' }}
                 />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
-
-                <div className="absolute bottom-0 left-0 right-0 p-7">
+                <div className="p-7 pb-10 bg-[#0c0c0c] border-t border-[#C9A227]/20">
                   <div className="flex items-center gap-2 text-[#D8B84E] text-xs tracking-[0.2em] uppercase mb-3">
                     <Globe2 size={15} />
                     International Network

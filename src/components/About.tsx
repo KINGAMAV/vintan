@@ -39,11 +39,11 @@ export default function About() {
           {/* LEFT IMAGE */}
           <div className="flex-shrink-0 relative w-full max-w-sm mx-auto lg:mx-0 lg:sticky lg:top-32">
 
-            <div className="relative z-10">
+            <div className="relative z-10 bg-[#0a0a0a] overflow-hidden">
               <img
                 src={LogoImage}
                 alt="Vintana Agency"
-                className="w-full h-80 lg:h-[420px] object-cover"
+                className="w-full h-auto max-h-[420px] object-contain"
                 style={{ filter: 'contrast(1.05)' }}
               />
             </div>
