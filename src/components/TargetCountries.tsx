@@ -1,3 +1,5 @@
+import { Globe2, ArrowUpRight, MapPin } from 'lucide-react';
+
 const mainMarkets = [
   { flag: '🇫🇷', name: 'France' },
   { flag: '🇪🇸', name: 'Spain' },
@@ -19,81 +21,208 @@ const otherMarkets = [
   { flag: '🇦🇱', name: 'Albania' },
 ];
 
+function CountryCard({
+  flag,
+  name,
+}: {
+  flag: string;
+  name: string;
+}) {
+  return (
+    <div
+      className="group relative flex items-center gap-3 min-h-[76px] p-3 sm:p-4 rounded-xl border border-white/[0.07] bg-gradient-to-br from-white/[0.045] to-white/[0.01] hover:border-yellow-500/40 hover:bg-yellow-500/[0.04] hover:-translate-y-1 transition-all duration-300"
+    >
+      <div className="flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-black/40 border border-white/5 text-2xl sm:text-3xl flex-shrink-0">
+        {flag}
+      </div>
+
+      <div className="min-w-0">
+        <div className="text-white/65 text-xs sm:text-sm font-medium group-hover:text-yellow-400 transition-colors duration-300">
+          {name}
+        </div>
+
+        <div className="w-0 group-hover:w-7 h-px bg-yellow-500 mt-2 transition-all duration-300" />
+      </div>
+    </div>
+  );
+}
+
 export default function TargetCountries() {
   return (
-    <section id="countries" className="py-28 relative" style={{ background: 'var(--black-2)' }}>
-      <div className="max-w-7xl mx-auto px-6">
+    <section
+      id="countries"
+      className="py-24 lg:py-32 relative overflow-hidden"
+      style={{ background: 'var(--black-2)' }}
+    >
 
-        {/* Header */}
-        <div className="text-center mb-16">
-          <div className="flex items-center justify-center gap-3 mb-5">
-            <div className="h-px w-12 bg-yellow-500 opacity-60" />
-            <span className="text-yellow-500 text-xs font-medium tracking-[0.3em] uppercase">Global Reach</span>
-            <div className="h-px w-12 bg-yellow-500 opacity-60" />
+      {/* BACKGROUND DECORATION */}
+      <div className="absolute top-0 right-0 w-96 h-96 bg-yellow-500/[0.035] blur-[120px] rounded-full pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
+
+        {/* SECTION HEADER */}
+        <div className="max-w-3xl mx-auto text-center mb-16 lg:mb-20">
+
+          <div className="flex items-center justify-center gap-3 mb-6">
+            <div className="h-px w-10 bg-yellow-500/50" />
+
+            <span className="text-yellow-500 text-[10px] sm:text-xs font-semibold tracking-[0.3em] uppercase">
+              Global Reach
+            </span>
+
+            <div className="h-px w-10 bg-yellow-500/50" />
           </div>
-          <h2 className="section-title mb-4">
+
+          <h2 className="section-title mb-6">
             Target Countries <span>& Markets</span>
           </h2>
-          <p className="text-white/50 max-w-xl mx-auto font-light leading-relaxed text-sm">
+
+          <p className="text-white/50 max-w-2xl mx-auto font-light leading-[1.9] text-sm sm:text-base">
             Vintana Agency collaborates with clubs and academies internationally,
             covering all major Schengen countries and key global football markets.
           </p>
+
+          {/* MARKET COUNTERS */}
+          <div className="flex flex-wrap justify-center gap-4 mt-10">
+
+            <div className="flex items-center gap-3 px-5 py-3 rounded-xl border border-yellow-500/20 bg-yellow-500/[0.04]">
+              <span className="text-yellow-400 font-serif text-2xl font-bold">
+                09
+              </span>
+
+              <div className="text-left">
+                <div className="text-white text-[10px] font-semibold uppercase tracking-wider">
+                  Main
+                </div>
+
+                <div className="text-white/40 text-[10px]">
+                  Markets
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3 px-5 py-3 rounded-xl border border-white/10 bg-white/[0.02]">
+              <span className="text-white font-serif text-2xl font-bold">
+                06
+              </span>
+
+              <div className="text-left">
+                <div className="text-white text-[10px] font-semibold uppercase tracking-wider">
+                  Additional
+                </div>
+
+                <div className="text-white/40 text-[10px]">
+                  Markets
+                </div>
+              </div>
+            </div>
+
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Schengen / Main */}
-          <div>
-            <div className="flex items-center gap-3 mb-6">
-              <div className="h-px flex-1 bg-yellow-500/20" />
-              <h3 className="text-white font-semibold text-sm tracking-widest uppercase whitespace-nowrap">
-                Schengen Zone — Main Markets
-              </h3>
-              <div className="h-px flex-1 bg-yellow-500/20" />
-            </div>
-            <div className="grid grid-cols-3 gap-3">
-              {mainMarkets.map(({ flag, name }) => (
-                <div
-                  key={name}
-                  className="flex flex-col items-center gap-2 p-4 border border-yellow-500/10 group hover:border-yellow-500/40 transition-all duration-300 hover:bg-yellow-500/5"
-                >
-                  <span className="text-3xl">{flag}</span>
-                  <span className="text-white/60 text-xs font-medium tracking-wider group-hover:text-yellow-400 transition-colors">{name}</span>
+        {/* COUNTRIES GRID */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
+
+          {/* MAIN MARKETS */}
+          <div className="relative p-5 sm:p-8 rounded-2xl border border-yellow-500/20 bg-gradient-to-br from-yellow-500/[0.045] to-transparent">
+
+            <div className="flex items-center gap-4 mb-8">
+
+              <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-yellow-500/10 border border-yellow-500/20">
+                <Globe2 size={21} className="text-yellow-500" />
+              </div>
+
+              <div className="flex-1">
+                <div className="text-white font-semibold text-sm sm:text-base">
+                  Schengen Zone
                 </div>
+
+                <div className="text-yellow-500/60 text-[10px] uppercase tracking-[0.2em] mt-1">
+                  Main Markets
+                </div>
+              </div>
+
+              <span className="text-white/30 font-serif text-2xl">
+                01
+              </span>
+
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              {mainMarkets.map((country) => (
+                <CountryCard
+                  key={country.name}
+                  flag={country.flag}
+                  name={country.name}
+                />
               ))}
             </div>
+
           </div>
 
-          {/* Other markets */}
-          <div>
-            <div className="flex items-center gap-3 mb-6">
-              <div className="h-px flex-1 bg-yellow-500/20" />
-              <h3 className="text-white font-semibold text-sm tracking-widest uppercase whitespace-nowrap">
-                Other Important Markets
-              </h3>
-              <div className="h-px flex-1 bg-yellow-500/20" />
-            </div>
-            <div className="grid grid-cols-3 gap-3 mb-8">
-              {otherMarkets.map(({ flag, name }) => (
-                <div
-                  key={name}
-                  className="flex flex-col items-center gap-2 p-4 border border-yellow-500/10 group hover:border-yellow-500/40 transition-all duration-300 hover:bg-yellow-500/5"
-                >
-                  <span className="text-3xl">{flag}</span>
-                  <span className="text-white/60 text-xs font-medium tracking-wider text-center group-hover:text-yellow-400 transition-colors">{name}</span>
+          {/* OTHER MARKETS */}
+          <div className="relative p-5 sm:p-8 rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.025] to-transparent">
+
+            <div className="flex items-center gap-4 mb-8">
+
+              <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-white/[0.04] border border-white/10">
+                <MapPin size={21} className="text-yellow-500" />
+              </div>
+
+              <div className="flex-1">
+                <div className="text-white font-semibold text-sm sm:text-base">
+                  International Markets
                 </div>
+
+                <div className="text-white/40 text-[10px] uppercase tracking-[0.2em] mt-1">
+                  Other Important Markets
+                </div>
+              </div>
+
+              <span className="text-white/30 font-serif text-2xl">
+                02
+              </span>
+
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              {otherMarkets.map((country) => (
+                <CountryCard
+                  key={country.name}
+                  flag={country.flag}
+                  name={country.name}
+                />
               ))}
             </div>
 
-            {/* Note */}
-            <div className="p-6 border border-yellow-500/20 mt-4" style={{ background: 'var(--black-3)' }}>
-              <p className="text-white/50 text-sm leading-relaxed font-light">
+            {/* INFORMATION CARD */}
+            <div className="relative mt-7 p-5 sm:p-6 rounded-xl border border-yellow-500/20 bg-black/30">
+
+              <div className="flex items-center gap-3 mb-3">
+                <Globe2 size={17} className="text-yellow-500" />
+
+                <span className="text-yellow-500 text-[10px] uppercase tracking-[0.2em] font-semibold">
+                  International Opportunities
+                </span>
+              </div>
+
+              <p className="text-white/50 text-xs sm:text-sm leading-[1.9] font-light">
                 These countries provide strong opportunities for football players across all levels.
                 Our network creates bridges between African talent and European professional football,
                 ensuring players are matched to the right markets for their profile and ambitions.
               </p>
+
+              <ArrowUpRight
+                size={18}
+                className="absolute top-5 right-5 text-yellow-500/30"
+              />
+
             </div>
+
           </div>
+
         </div>
+
       </div>
     </section>
   );

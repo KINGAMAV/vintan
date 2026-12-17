@@ -1,126 +1,253 @@
+import { ArrowDown, ArrowUpRight, Globe2 } from 'lucide-react';
 import NetworkImage from '../assets/images/our_team/design.jpeg';
 
 export default function Hero() {
   return (
-    <section id="hero" className="relative min-h-screen flex items-center overflow-hidden">
-      {/* Background image */}
+    <section
+      id="hero"
+      className="relative min-h-screen flex items-center overflow-hidden bg-[#080808]"
+    >
+      {/* Background */}
       <div className="absolute inset-0">
         <img
           src="https://images.pexels.com/photos/1884574/pexels-photo-1884574.jpeg?auto=compress&cs=tinysrgb&w=1920"
           alt="Football stadium"
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover object-center opacity-40"
         />
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, rgba(8,8,8,0.97) 45%, rgba(8,8,8,0.5) 100%)' }} />
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(8,8,8,1) 0%, transparent 30%)' }} />
+
+        <div className="absolute inset-0 bg-gradient-to-r from-[#080808] via-[#080808]/90 to-[#080808]/50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-transparent to-[#080808]/40" />
       </div>
 
-      {/* Decorative gold triangle top-right */}
-      <div className="absolute top-32 right-12 hidden lg:block opacity-20">
-        <svg width="200" height="200" viewBox="0 0 200 200" fill="none">
-          <polygon points="100,10 190,190 10,190" stroke="#C9A227" strokeWidth="1.5" fill="none"/>
-          <polygon points="100,30 175,175 25,175" stroke="#C9A227" strokeWidth="0.5" fill="none" opacity="0.5"/>
+      {/* Decorative elements */}
+      <div className="absolute top-28 right-10 hidden lg:block opacity-20">
+        <svg width="220" height="220" viewBox="0 0 200 200" fill="none">
+          <polygon
+            points="100,10 190,190 10,190"
+            stroke="#C9A227"
+            strokeWidth="1.5"
+          />
+          <polygon
+            points="100,30 175,175 25,175"
+            stroke="#C9A227"
+            strokeWidth="0.5"
+          />
         </svg>
       </div>
 
-      {/* Grid lines decoration */}
-      <div className="absolute top-0 right-0 bottom-0 w-1/2 hidden lg:block opacity-5">
+      {/* Grid decoration */}
+      <div className="absolute right-0 top-0 h-full w-1/2 hidden lg:flex justify-between opacity-[0.04] pointer-events-none">
         {Array.from({ length: 8 }).map((_, i) => (
-          <div
-            key={i}
-            className="absolute top-0 bottom-0 border-r border-yellow-400"
-            style={{ left: `${i * 14.28}%` }}
-          />
+          <div key={i} className="h-full border-r border-yellow-400" />
         ))}
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 py-32 flex flex-col lg:flex-row items-center gap-16">
-        {/* Left content */}
-        <div className="flex-1 max-w-2xl">
-          {/* Tag */}
-          <div className="inline-flex items-center gap-3 mb-8">
-            <div className="h-px w-12 bg-yellow-500" />
-            <span className="text-yellow-500 text-xs font-medium tracking-[0.3em] uppercase">
-              Based in Alcala de Henares, Spain
-            </span>
-          </div>
+      {/* Main content */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-32 pb-28 lg:py-36">
 
-          {/* Main heading */}
-          <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl font-bold leading-none mb-6 text-white">
-            <span className="block">VINTANA</span>
-            <span className="block gradient-gold">AGENCY</span>
-          </h1>
+        <div className="flex flex-col lg:flex-row items-center gap-14 lg:gap-20">
 
-          {/* Tagline */}
-          <div className="flex items-center gap-3 mb-8">
-            <span className="text-yellow-500/80 text-sm md:text-base tracking-[0.2em] font-light">Talent</span>
-            <span className="text-yellow-500 text-lg">•</span>
-            <span className="text-yellow-500/80 text-sm md:text-base tracking-[0.2em] font-light">Opportunities</span>
-            <span className="text-yellow-500 text-lg">•</span>
-            <span className="text-yellow-500/80 text-sm md:text-base tracking-[0.2em] font-light">International Network</span>
-          </div>
+          {/* Left content */}
+          <div className="flex-1 w-full max-w-3xl">
 
-          {/* Description */}
-          <p className="text-white/60 text-base leading-relaxed mb-10 max-w-xl font-light">
-            Opportunities for football players, investors and sports professionals.
-            Vintana Agency supports football talents and develops international
-            opportunities in the world of football.
-          </p>
+            {/* Location */}
+            <div className="flex items-center gap-3 mb-8">
+              <span className="h-px w-10 bg-[#C9A227]" />
 
-          {/* CTA buttons */}
-          <div className="flex flex-wrap gap-4">
-            <a href="#players" className="gold-btn">
-              Our Players
-            </a>
-            <a href="#trials" className="outline-btn">
-              International Trials
-            </a>
-          </div>
-
-          {/* Stats row */}
-          <div className="mt-14 flex flex-wrap gap-10">
-            <div>
-              <div className="stat-number">20+</div>
-              <div className="text-white/40 text-xs tracking-widest uppercase mt-1">Visas Obtained</div>
+              <span className="text-[#D8B84E] text-[10px] sm:text-xs font-semibold tracking-[0.25em] uppercase">
+                Based in Alcala de Henares, Spain
+              </span>
             </div>
-            <div className="border-l border-yellow-700/30 pl-10">
-              <div className="stat-number">7+</div>
-              <div className="text-white/40 text-xs tracking-widest uppercase mt-1">Players Signed</div>
+
+            {/* Heading */}
+            <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-[0.95] tracking-tight text-white mb-7">
+              <span className="block">VINTANA</span>
+
+              <span className="block gradient-gold">
+                AGENCY<span className="text-[#C9A227]">.</span>
+              </span>
+            </h1>
+
+            {/* Tagline */}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-8">
+              <span className="text-[#D8B84E] text-xs sm:text-sm tracking-[0.15em] uppercase">
+                Talent
+              </span>
+
+              <span className="text-[#C9A227]">•</span>
+
+              <span className="text-[#D8B84E] text-xs sm:text-sm tracking-[0.15em] uppercase">
+                Opportunities
+              </span>
+
+              <span className="text-[#C9A227]">•</span>
+
+              <span className="text-[#D8B84E] text-xs sm:text-sm tracking-[0.15em] uppercase">
+                International Network
+              </span>
             </div>
-            <div className="border-l border-yellow-700/30 pl-10">
-              <div className="stat-number">15+</div>
-              <div className="text-white/40 text-xs tracking-widest uppercase mt-1">Club Partners</div>
+
+            {/* Description */}
+            <p className="text-white/65 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl mb-9 font-light">
+              Opportunities for football players, investors and sports professionals.
+              Vintana Agency supports football talents and develops international
+              opportunities in the world of football.
+            </p>
+
+            {/* Buttons */}
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
+              <a
+                href="#players"
+                className="gold-btn inline-flex items-center justify-center gap-3 group"
+              >
+                Our Players
+                <ArrowUpRight
+                  size={17}
+                  className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
+              </a>
+
+              <a
+                href="#trials"
+                className="outline-btn inline-flex items-center justify-center gap-3 group"
+              >
+                International Trials
+                <ArrowUpRight
+                  size={17}
+                  className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                />
+              </a>
+            </div>
+
+            {/* Mobile image */}
+            <div className="relative mt-12 lg:hidden">
+              <div className="absolute -inset-2 border border-[#C9A227]/20" />
+
+              <div className="relative h-64 sm:h-80 overflow-hidden">
+                <img
+                  src={NetworkImage}
+                  alt="Vintana Agency international network"
+                  className="w-full h-full object-cover"
+                  style={{ filter: 'grayscale(20%) contrast(1.1)' }}
+                />
+
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
+
+                <div className="absolute bottom-0 left-0 right-0 p-5">
+                  <div className="flex items-center gap-2 text-[#D8B84E] text-[10px] tracking-[0.2em] uppercase mb-2">
+                    <Globe2 size={14} />
+                    International Network
+                  </div>
+
+                  <p className="text-white font-serif text-xl font-semibold">
+                    Europe • Africa • Americas
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Statistics */}
+            <div className="mt-12 sm:mt-16 grid grid-cols-3 gap-3 sm:gap-8 max-w-xl">
+
+              {/* Visas */}
+              <div>
+                <div className="stat-number text-2xl sm:text-4xl">
+                  20+
+                </div>
+
+                <div className="text-white/40 text-[9px] sm:text-[10px] tracking-wider uppercase mt-2 leading-relaxed">
+                  Visas Obtained
+                </div>
+              </div>
+
+              {/* Players */}
+              <div className="border-l border-[#C9A227]/25 pl-3 sm:pl-8">
+                <div className="stat-number text-2xl sm:text-4xl">
+                  7+
+                </div>
+
+                <div className="text-white/40 text-[9px] sm:text-[10px] tracking-wider uppercase mt-2 leading-relaxed">
+                  Players Signed
+                </div>
+              </div>
+
+              {/* Partners */}
+              <div className="border-l border-[#C9A227]/25 pl-3 sm:pl-8">
+                <div className="stat-number text-2xl sm:text-4xl">
+                  15+
+                </div>
+
+                <div className="text-white/40 text-[9px] sm:text-[10px] tracking-wider uppercase mt-2 leading-relaxed">
+                  Club Partners
+                </div>
+              </div>
+
             </div>
           </div>
-        </div>
 
-        {/* Right - floating card */}
-        <div className="hidden lg:block flex-shrink-0">
-          <div className="relative w-72">
-            {/* Gold frame */}
-            <div className="absolute -inset-3 border border-yellow-500/20 pointer-events-none" />
-            <div className="absolute -inset-6 border border-yellow-500/10 pointer-events-none" />
+          {/* Right image - Desktop */}
+          <div className="hidden lg:block flex-shrink-0">
+            <div className="relative w-[310px] xl:w-[370px]">
 
-            <img
-              src={NetworkImage}
-              alt="International network"
-              className="w-full h-96 object-cover grayscale"
-              style={{ filter: 'grayscale(30%) contrast(1.1)' }}
-            />
+              {/* Gold frames */}
+              <div className="absolute -inset-3 border border-[#C9A227]/30" />
+              <div className="absolute -inset-6 border border-[#C9A227]/10" />
 
-            {/* Overlay card */}
-            <div className="absolute bottom-0 left-0 right-0 p-5" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.95) 80%, transparent)' }}>
-              <div className="text-yellow-500 text-xs tracking-widest uppercase font-medium mb-1">International Network</div>
-              <div className="text-white font-serif text-lg font-semibold">Europe • Africa • Americas</div>
+              {/* Image */}
+              <div className="relative h-[470px] overflow-hidden">
+                <img
+                  src={NetworkImage}
+                  alt="Vintana Agency international network"
+                  className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                  style={{ filter: 'grayscale(20%) contrast(1.1)' }}
+                />
+
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
+
+                <div className="absolute bottom-0 left-0 right-0 p-7">
+                  <div className="flex items-center gap-2 text-[#D8B84E] text-xs tracking-[0.2em] uppercase mb-3">
+                    <Globe2 size={15} />
+                    International Network
+                  </div>
+
+                  <p className="text-white font-serif text-2xl font-semibold">
+                    Europe • Africa • Americas
+                  </p>
+
+                  <div className="h-px w-12 bg-[#C9A227] mt-5" />
+                </div>
+              </div>
+
+              {/* Floating label */}
+              <div className="absolute -bottom-5 -left-8 bg-[#111111] border border-[#C9A227]/30 px-5 py-4 shadow-2xl">
+                <div className="text-[#C9A227] text-[10px] tracking-[0.2em] uppercase mb-1">
+                  Beyond Borders
+                </div>
+
+                <div className="text-white text-sm font-medium">
+                  Connecting Football Talent
+                </div>
+              </div>
+
             </div>
           </div>
+
         </div>
       </div>
 
-      {/* Bottom scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
-        <span className="text-white/40 text-xs tracking-widest uppercase">Scroll</span>
-        <div className="w-px h-10 bg-gradient-to-b from-yellow-500 to-transparent animate-pulse" />
-      </div>
+      {/* Scroll indicator */}
+      <a
+        href="#players"
+        aria-label="Scroll to players section"
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50 hover:opacity-100 transition-opacity"
+      >
+        <span className="text-white/40 text-[9px] tracking-[0.25em] uppercase">
+          Scroll
+        </span>
+
+        <ArrowDown size={17} className="text-[#C9A227] animate-bounce" />
+      </a>
+
     </section>
   );
 }
