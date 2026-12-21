@@ -69,7 +69,7 @@ export default function Programs() {
               style={{ background: 'var(--black-3)' }}
             >
               {/* Image */}
-              <div className="lg:w-2/5 h-60 sm:h-72 lg:h-auto lg:min-h-[280px] bg-[#0a0a0a] flex items-center justify-center overflow-hidden">
+              <div className="image-frame-surface lg:w-2/5 h-60 sm:h-72 lg:h-auto lg:min-h-[280px] flex items-center justify-center overflow-hidden">
                 <img
                   src={p.img}
                   alt={p.title}

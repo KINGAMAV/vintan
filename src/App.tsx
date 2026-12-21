@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -11,10 +12,26 @@ import Team from './components/Team';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
+export type Theme = 'dark' | 'light';
+
 export default function App() {
+  const [theme, setTheme] = useState<Theme>(() => {
+    const saved = typeof window !== 'undefined' ? window.localStorage.getItem('vintana-theme') : null;
+    return saved === 'light' ? 'light' : 'dark';
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    window.localStorage.setItem('vintana-theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
   return (
     <div className="min-h-screen" style={{ background: 'var(--black)' }}>
-      <Navbar />
+      <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <Hero />
       <About />
       <Services />

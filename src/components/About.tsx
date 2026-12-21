@@ -39,7 +39,7 @@ export default function About() {
           {/* LEFT IMAGE */}
           <div className="flex-shrink-0 relative w-full max-w-sm mx-auto lg:mx-0 lg:sticky lg:top-32">
 
-            <div className="relative z-10 bg-[#0a0a0a] overflow-hidden">
+            <div className="image-frame-surface relative z-10 overflow-hidden">
               <img
                 src={LogoImage}
                 alt="Vintana Agency"

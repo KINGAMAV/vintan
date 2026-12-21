@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { CheckCircle, Activity, ChevronRight } from 'lucide-react';
 import ImageModal from './ImageModal';
+import FlagIcon, { type FlagCode } from './FlagIcon';
 
 // ==========================================
 // PHOTOGRAPHIES DES JOUEURS SIGNÉS
@@ -46,47 +47,53 @@ type Category = 'signed' | 'training';
 // JOUEURS SIGNÉS
 // ==========================================
 
-const signedPlayers = [
+const signedPlayers: {
+  name: string;
+  detail: string;
+  club: string;
+  country: FlagCode;
+  img: string | null;
+}[] = [
   {
     name: 'Tafe Kubo',
     detail: '16-year-old right winger — signed to Fuenlabrada CF via Vintana Agency. One of our youngest success stories, discovered and placed into a competitive Spanish third division environment.',
     club: 'Fuenlabrada CF — Spain',
-    country: '🇪🇸',
+    country: 'ES',
     img: TafeKubo,
   },
   {
     name: 'Tony Samuel Kakou',
     detail: 'Discovered in the Cocody suburbs by Vintana Agency. Successfully joined the Frosinone Academy in Italy, affiliate of the Serie B club.',
     club: 'Frosinone Calcio Academy — Italy',
-    country: '🇮🇹',
+    country: 'IT',
     img: TonySamuel,
   },
   {
     name: 'Christ Kangah',
     detail: '19-year-old French player followed by Vintana Agency, with trials at Alverca (Portugal) and Palencia (Spain). Now a professional footballer in Albania.',
     club: 'Professional Club — Albania',
-    country: '🇦🇱',
+    country: 'AL',
     img: ChristKangah,
   },
   {
     name: 'Noe-Moise Atto',
     detail: ' French- Canadian football player who previously developed his  football career in spain, with experience in the European football environment. vintana Agency continues to support his development and professional progression through its international network and strategic patnerships.',
     club: 'Development Program — Europe',
-    country: '🌍',
+    country: 'WORLD',
     img: NoeMoiseAtto,
   },
   {
     name: 'Momo Ouattara',
     detail: '24-year-old currently active in the Spanish third division with the Fuenlabrada team, benefiting from Vintana Agency’s ongoing support and career management.',
     club: 'Fuenlabrada CF — Spain',
-    country: '🇪🇸',
+    country: 'ES',
     img: MomoOuattara,
   },
   {
     name: 'Stefen Bosso',
     detail: 'A talented prospect supported by Vintana Agency, with professional trials in Spain and growing European exposure.',
     club: 'Professional Track — Europe',
-    country: '🌍',
+    country: 'WORLD',
     img: StefenBosso,
   },
 
@@ -96,14 +103,14 @@ const signedPlayers = [
     name: 'Ivan Monin',
     detail: 'French football player currently playing for CD Leganés C (Spain), under the representation and career support of Vintana agency .',
     club: 'CD Leganés C — Spain',
-    country: '🌍',
+    country: 'WORLD',
     img: IvanMonin,
   },
   {
     name: 'Israel',
     detail: 'Football player currently undertaking a development and preparation programme with CD San Roque de Lepe (Spain), through the international support and coordination of Vintana Agency.',
     club: 'CD San Roque de Lepe — Spain',
-    country: '🇪🇸',
+    country: 'ES',
     img: Israel,
   },
 ];
@@ -113,61 +120,67 @@ const signedPlayers = [
 // JOUEURS EN FORMATION
 // ==========================================
 
-const trainingPlayers = [
+const trainingPlayers: {
+  name: string;
+  detail: string;
+  club: string;
+  country: FlagCode;
+  img: string | null;
+}[] = [
   {
     name: 'Yohou Axel',
     detail: 'Currently progressing through an intensive training path coordinated by Vintana Agency with a focus on development and exposure.',
     club: 'Training Camp — Europe',
-    country: '🌍',
+    country: 'WORLD',
     img: YohouAxel,
   },
   {
     name: 'Training Prospect #1',
     detail: 'Currently in a high-level training program organized by Vintana Agency for professional exposure.',
     club: 'Training Camp — Europe',
-    country: '🌍',
+    country: 'WORLD',
     img: Training1,
   },
   {
     name: 'Training Prospect #2',
     detail: 'A promising talent in development, supported through targeted coaching and club outreach.',
     club: 'Training Camp — Europe',
-    country: '🌍',
+    country: 'WORLD',
     img: Training2,
   },
   {
     name: 'Training Prospect #3',
     detail: 'Working on technical and tactical progression under Vintana Agency’s training structure.',
     club: 'Training Camp — Europe',
-    country: '🌍',
+    country: 'WORLD',
     img: Training3,
   },
   {
     name: 'Training Prospect #4',
     detail: 'Preparing for professional trials with a focus on speed, strength, and match-readiness.',
     club: 'Training Camp — Europe',
-    country: '🌍',
+    country: 'WORLD',
     img: Training4,
   },
   {
     name: 'Training Prospect #5',
     detail: 'Recently selected for an intensive development squad and receiving international exposure.',
     club: 'Training Camp — Europe',
-    country: '🌍',
+    country: 'WORLD',
     img: Training5,
   },
   {
     name: 'Training Prospect #6',
     detail: 'A rising talent currently followed by Vintana Agency specialists for future placement.',
     club: 'Training Camp — Europe',
-    country: '🌍',
+    country: 'WORLD',
     img: Training6,
   },
   {
     name: 'Training Prospect #7',
     detail: 'Undergoing a professional preparation path designed to connect with clubs and scouts.',
     club: 'Training Camp — Europe',
-    country: '🌍',
+    country: 'WORLD',
     img: Training7,
   },
 
@@ -177,42 +190,42 @@ const trainingPlayers = [
     name: 'Samassi Axel Junior',
     detail: 'Football player currently undertaking a trial with Estoril Praia, a club competing in the Portuguese Primeira Liga (First Division), through the international network and coordination of Vintana Agency.',
     club: '',
-    country: '🌍',
+    country: 'WORLD',
     img: Training8,
   },
   {
     name: 'Eliel Kangah',
     detail: 'Coming from Ivoire Académie in Côte d’Ivoire, Eliel Kangah is currently undergoing a trial with Cádiz CF in Spain.',
     club: '',
-    country: '🌍',
+    country: 'WORLD',
     img: Training9,
   },
   {
     name: 'VAHI, AMANY & BOUBA',
     detail: 'Three promising Ivorian talents from Côte d’Ivoire are currently in Spain for a trial with UD Sanse, accompanied by the CEO of Vintana Agency.',
     club: '',
-    country: '🌍',
+    country: 'WORLD',
     img: Training10,
   },
   {
     name: 'SERE',
     detail: 'Arriving from Côte d’Ivoire, Sere is currently undergoing a trial with San Roque de Lepe in Spain.',
     club: ' San Roque de Lepe',
-    country: '🌍',
+    country: 'WORLD',
     img: Training11,
   },
   {
     name: 'Mitche Larry Brou ',
     detail: 'Arriving from Côte d’Ivoire, Mitche Larry Brou is currently undergoing a trial with Juventude Desportiva Lajense (J.D. Lajense), competing in the Portuguese Fourth Division.',
     club: 'Juventude Desportiva Lajense (J.D. Lajense)',
-    country: '🌍',
+    country: 'WORLD',
     img: Training12,
   },
   {
     name: 'YANNICK OUESSIAO',
     detail: 'Coming from the Ivorian Second Division, Yannick Ouessiao is currently undergoing a trial with Cádiz CF in Spain, through Vintana Agency.',
     club: 'Cádiz CF',
-    country: '🌍',
+    country: 'WORLD',
     img: Training13,
   },
 ];
@@ -248,7 +261,7 @@ const players: Record<
     name: string;
     detail: string;
     club: string;
-    country: string;
+    country: FlagCode;
     img: string | null;
   }[]
 > = {
@@ -362,7 +375,7 @@ export default function Players() {
               {/* IMAGE */}
 
               <div
-                className={`relative h-64 sm:h-72 lg:h-80 bg-[#0a0a0a] flex items-center justify-center overflow-hidden ${
+                className={`image-frame-surface relative h-64 sm:h-72 lg:h-80 flex items-center justify-center overflow-hidden ${
                   p.img ? 'cursor-pointer' : ''
                 }`}
                 role={p.img ? 'button' : undefined}
@@ -424,8 +437,8 @@ export default function Players() {
 
                 {/* DRAPEAU */}
 
-                <div className="absolute top-3 left-3 text-2xl">
-                  {p.country}
+                <div className="absolute top-3 left-3 w-8 h-6 rounded bg-black/70 backdrop-blur-sm border border-white/15 flex items-center justify-center">
+                  <FlagIcon code={p.country} className="w-6 h-[17px]" iconSize={15} />
                 </div>
               </div>
 
@@ -479,14 +492,16 @@ export default function Players() {
 
           <div className="flex flex-wrap justify-center gap-10">
             {[
-              { region: 'West Africa', pct: '60%', flag: '🌍' },
-              { region: 'North Africa', pct: '15%', flag: '🌐' },
-              { region: 'Europe', pct: '10%', flag: '🇪🇺' },
-              { region: 'Southern Africa', pct: '8%', flag: '🌍' },
-              { region: 'Americas', pct: '7%', flag: '🌎' },
-            ].map(({ region, pct, flag }) => (
+              { region: 'West Africa', pct: '60%', code: 'AFRICA' as FlagCode },
+              { region: 'North Africa', pct: '15%', code: 'NORTH_AFRICA' as FlagCode },
+              { region: 'Europe', pct: '10%', code: 'EU' as FlagCode },
+              { region: 'Southern Africa', pct: '8%', code: 'AFRICA' as FlagCode },
+              { region: 'Americas', pct: '7%', code: 'AMERICAS' as FlagCode },
+            ].map(({ region, pct, code }) => (
               <div key={region} className="text-center">
-                <div className="text-2xl mb-2">{flag}</div>
+                <div className="h-8 flex items-center justify-center mb-2">
+                  <FlagIcon code={code} className="w-7 h-5" iconSize={24} />
+                </div>
 
                 <div className="font-serif text-3xl font-bold text-yellow-500">
                   {pct}

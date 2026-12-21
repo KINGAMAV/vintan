@@ -89,7 +89,7 @@ export default function Services() {
 
             <article
               key={title}
-              className="group relative flex flex-col min-h-[340px] p-7 sm:p-8 rounded-2xl border border-white/[0.07] bg-gradient-to-br from-[#151515] to-[#0b0b0b] hover:border-yellow-500/40 hover:-translate-y-2 transition-all duration-500 overflow-hidden"
+              className="service-card-bg group relative flex flex-col min-h-[340px] p-7 sm:p-8 rounded-2xl border border-white/[0.07] hover:border-yellow-500/40 hover:-translate-y-2 transition-all duration-500 overflow-hidden"
             >
 
               {/* HOVER BACKGROUND */}
