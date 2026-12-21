@@ -1,39 +1,40 @@
 import { Globe2, ArrowUpRight, MapPin } from 'lucide-react';
+import FlagIcon, { type FlagCode } from './FlagIcon';
 
-const mainMarkets = [
-  { flag: '🇫🇷', name: 'France' },
-  { flag: '🇪🇸', name: 'Spain' },
-  { flag: '🇵🇹', name: 'Portugal' },
-  { flag: '🇩🇪', name: 'Germany' },
-  { flag: '🇮🇹', name: 'Italy' },
-  { flag: '🇳🇱', name: 'Netherlands' },
-  { flag: '🇧🇪', name: 'Belgium' },
-  { flag: '🇨🇭', name: 'Switzerland' },
-  { flag: '🇦🇹', name: 'Austria' },
+const mainMarkets: { code: FlagCode; name: string }[] = [
+  { code: 'FR', name: 'France' },
+  { code: 'ES', name: 'Spain' },
+  { code: 'PT', name: 'Portugal' },
+  { code: 'DE', name: 'Germany' },
+  { code: 'IT', name: 'Italy' },
+  { code: 'NL', name: 'Netherlands' },
+  { code: 'BE', name: 'Belgium' },
+  { code: 'CH', name: 'Switzerland' },
+  { code: 'AT', name: 'Austria' },
 ];
 
-const otherMarkets = [
-  { flag: '🇬🇧', name: 'United Kingdom' },
-  { flag: '🇹🇷', name: 'Turkey' },
-  { flag: '🇺🇸', name: 'United States' },
-  { flag: '🇨🇦', name: 'Canada' },
-  { flag: '🇦🇪', name: 'UAE (Dubai)' },
-  { flag: '🇦🇱', name: 'Albania' },
+const otherMarkets: { code: FlagCode; name: string }[] = [
+  { code: 'GB', name: 'United Kingdom' },
+  { code: 'TR', name: 'Turkey' },
+  { code: 'US', name: 'United States' },
+  { code: 'CA', name: 'Canada' },
+  { code: 'AE', name: 'UAE (Dubai)' },
+  { code: 'AL', name: 'Albania' },
 ];
 
 function CountryCard({
-  flag,
+  code,
   name,
 }: {
-  flag: string;
+  code: FlagCode;
   name: string;
 }) {
   return (
     <div
-      className="group relative flex items-center gap-3 min-h-[76px] p-3 sm:p-4 rounded-xl border border-white/[0.07] bg-gradient-to-br from-white/[0.045] to-white/[0.01] hover:border-yellow-500/40 hover:bg-yellow-500/[0.04] hover:-translate-y-1 transition-all duration-300"
+      className="country-panel-surface group relative flex items-center gap-3 min-h-[76px] p-3 sm:p-4 rounded-xl border border-white/[0.07] hover:border-yellow-500/40 hover:bg-yellow-500/[0.04] hover:-translate-y-1 transition-all duration-300"
     >
-      <div className="flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-black/40 border border-white/5 text-2xl sm:text-3xl flex-shrink-0">
-        {flag}
+      <div className="image-frame-surface flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-lg border border-white/5 flex-shrink-0">
+        <FlagIcon code={code} className="w-7 h-5" />
       </div>
 
       <div className="min-w-0">
@@ -152,7 +153,7 @@ export default function TargetCountries() {
               {mainMarkets.map((country) => (
                 <CountryCard
                   key={country.name}
-                  flag={country.flag}
+                  code={country.code}
                   name={country.name}
                 />
               ))}
@@ -189,14 +190,14 @@ export default function TargetCountries() {
               {otherMarkets.map((country) => (
                 <CountryCard
                   key={country.name}
-                  flag={country.flag}
+                  code={country.code}
                   name={country.name}
                 />
               ))}
             </div>
 
             {/* INFORMATION CARD */}
-            <div className="relative mt-7 p-5 sm:p-6 rounded-xl border border-yellow-500/20 bg-black/30">
+            <div className="country-info-surface relative mt-7 p-5 sm:p-6 rounded-xl border border-yellow-500/20">
 
               <div className="flex items-center gap-3 mb-3">
                 <Globe2 size={17} className="text-yellow-500" />

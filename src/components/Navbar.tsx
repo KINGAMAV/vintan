@@ -3,8 +3,11 @@ import {
   Menu,
   X,
   ChevronDown,
-  ArrowUpRight
+  ArrowUpRight,
+  Sun,
+  Moon
 } from 'lucide-react';
+import type { Theme } from '../App';
 
 import logo from '../assets/images/logo.jpeg';
 
@@ -38,7 +41,13 @@ const dropdownLinks = [
 const linkStyle =
   'text-[11px] font-medium uppercase tracking-[0.12em] text-white/70 hover:text-yellow-400 transition-colors duration-300';
 
-export default function Navbar() {
+export default function Navbar({
+  theme,
+  onToggleTheme,
+}: {
+  theme: Theme;
+  onToggleTheme: () => void;
+}) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -70,8 +79,8 @@ export default function Navbar() {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 border-b transition-all duration-500 ${
         scrolled
-          ? 'bg-black/95 backdrop-blur-xl border-yellow-500/20 shadow-xl shadow-black/30'
-          : 'bg-black/40 backdrop-blur-md border-white/5'
+          ? 'nav-surface-scrolled backdrop-blur-xl shadow-xl shadow-black/15'
+          : 'nav-surface-top backdrop-blur-md'
       }`}
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-6">
@@ -141,7 +150,7 @@ export default function Navbar() {
                       : 'invisible opacity-0 -translate-y-2 pointer-events-none'
                   }`}
                 >
-                  <div className="rounded-xl border border-yellow-500/20 bg-[#101010] shadow-2xl shadow-black/50 p-2">
+                  <div className="nav-dropdown-panel rounded-xl border border-yellow-500/20 shadow-2xl shadow-black/25 p-2">
 
                     {group.links.map((link) => (
                       <a
@@ -162,37 +171,60 @@ export default function Navbar() {
 
           </div>
 
-          {/* CONTACT BUTTON */}
-          <a
-            href="#contact"
-            className="hidden xl:inline-flex items-center gap-3 px-5 py-3 rounded-full bg-yellow-500 text-black text-[10px] font-bold uppercase tracking-[0.12em] hover:bg-yellow-400 hover:shadow-lg hover:shadow-yellow-500/20 transition-all duration-300"
-          >
-            Contact Us
-            <ArrowUpRight size={15} />
-          </a>
+          {/* THEME TOGGLE + CONTACT BUTTON */}
+          <div className="hidden xl:flex items-center gap-3">
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={theme === 'dark' ? 'Mode clair' : 'Mode sombre'}
+              className="w-10 h-10 rounded-full border border-yellow-500/30 flex items-center justify-center text-yellow-500 hover:bg-yellow-500/10 transition-colors"
+            >
+              {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+            </button>
 
-          {/* MOBILE MENU BUTTON */}
-          <button
-            type="button"
-            onClick={() => setOpen(!open)}
-            className="xl:hidden flex items-center justify-center w-11 h-11 rounded-full border border-yellow-500/30 text-yellow-400 hover:bg-yellow-500/10 transition-colors"
-            aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={open}
-          >
-            {open ? <X size={22} /> : <Menu size={22} />}
-          </button>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-3 px-5 py-3 rounded-full bg-yellow-500 text-black text-[10px] font-bold uppercase tracking-[0.12em] hover:bg-yellow-400 hover:shadow-lg hover:shadow-yellow-500/20 transition-all duration-300"
+            >
+              Contact Us
+              <ArrowUpRight size={15} />
+            </a>
+          </div>
+
+          {/* MOBILE THEME + MENU BUTTONS */}
+          <div className="xl:hidden flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={theme === 'dark' ? 'Mode clair' : 'Mode sombre'}
+              className="flex items-center justify-center w-10 h-10 rounded-full border border-yellow-500/30 text-yellow-500 hover:bg-yellow-500/10 transition-colors"
+            >
+              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setOpen(!open)}
+              className="flex items-center justify-center w-11 h-11 rounded-full border border-yellow-500/30 text-yellow-400 hover:bg-yellow-500/10 transition-colors"
+              aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={open}
+            >
+              {open ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
 
         </div>
       </div>
 
       {/* MOBILE NAVIGATION */}
       <div
-        className={`xl:hidden overflow-y-auto transition-all duration-300 ${
+        className={`nav-mobile-drawer xl:hidden overflow-y-auto transition-all duration-300 ${
           open
             ? 'max-h-[calc(100vh-82px)] opacity-100 border-t border-yellow-500/20'
             : 'max-h-0 opacity-0 border-transparent'
         }`}
-        style={{ background: 'rgba(8,8,8,0.98)' }}
       >
         <div className="px-6 py-6 flex flex-col gap-6">
 

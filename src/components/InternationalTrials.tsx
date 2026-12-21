@@ -1,4 +1,5 @@
 import { Plane, FileCheck, Star, Globe, Users, Calendar } from 'lucide-react';
+import FlagIcon, { type FlagCode } from './FlagIcon';
 
 const steps = [
   { icon: Users, step: '01', title: 'Player Evaluation', desc: 'Complete technical and athletic assessment of the player\'s level, position, and career goals.' },
@@ -9,12 +10,12 @@ const steps = [
   { icon: Star, step: '06', title: 'Follow-up', desc: 'Post-trial support, negotiation of contracts, and continued career management regardless of outcome.' },
 ];
 
-const origins = [
-  { country: "Ivory Coast", flag: "🇨🇮", count: "8+" },
-  { country: "South Africa", flag: "🇿🇦", count: "3+" },
-  { country: "France", flag: "🇫🇷", count: "2+" },
-  { country: "Other Africa", flag: "🌍", count: "5+" },
-  { country: "Americas", flag: "🌎", count: "2+" },
+const origins: { country: string; code: FlagCode; count: string }[] = [
+  { country: "Ivory Coast", code: "CI", count: "8+" },
+  { country: "South Africa", code: "ZA", count: "3+" },
+  { country: "France", code: "FR", count: "2+" },
+  { country: "Other Africa", code: "AFRICA", count: "5+" },
+  { country: "Americas", code: "AMERICAS", count: "2+" },
 ];
 
 export default function InternationalTrials() {
@@ -150,10 +151,12 @@ export default function InternationalTrials() {
                 Players <span className="text-yellow-500">We've Helped</span>
               </h3>
               <div className="space-y-3">
-                {origins.map(({ country, flag, count }) => (
+                {origins.map(({ country, code, count }) => (
                   <div key={country} className="flex items-center justify-between py-2 border-b border-yellow-500/10 last:border-0">
                     <div className="flex items-center gap-3">
-                      <span className="text-xl">{flag}</span>
+                      <div className="w-6 flex items-center justify-center">
+                        <FlagIcon code={code} className="w-6 h-[17px]" iconSize={18} />
+                      </div>
                       <span className="text-white/70 text-sm font-light">{country}</span>
                     </div>
                     <span className="text-yellow-500 font-bold font-serif">{count}</span>

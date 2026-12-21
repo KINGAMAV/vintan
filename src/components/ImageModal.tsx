@@ -92,6 +92,7 @@ export default function ImageModal({
 
   return (
     <div
+      data-lightbox="true"
       className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 backdrop-blur-md p-3 sm:p-6 animate-in fade-in duration-300"
       onClick={onClose}
       role="dialog"

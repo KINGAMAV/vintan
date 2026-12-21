@@ -212,7 +212,7 @@ export default function Partnerships() {
               {/* IMAGE */}
 
               <div
-                className={`relative h-60 sm:h-64 lg:h-72 bg-[#0a0a0a] flex items-center justify-center overflow-hidden ${
+                className={`image-frame-surface relative h-60 sm:h-64 lg:h-72 flex items-center justify-center overflow-hidden ${
                   club.img ? 'cursor-pointer' : ''
                 }`}
                 role={club.img ? 'button' : undefined}
@@ -266,7 +266,7 @@ export default function Partnerships() {
 
                     {/* VIEW GALLERY */}
 
-                    <div className="absolute bottom-4 left-5 flex items-center gap-2 opacity-70 group-hover:opacity-100 transition-opacity">
+                    <div data-keep-light="true" className="absolute bottom-4 left-5 flex items-center gap-2 opacity-80 group-hover:opacity-100 transition-opacity">
                       <ImagePlus
                         size={14}
                         className="text-yellow-400"

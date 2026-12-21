@@ -100,7 +100,7 @@ export default function Team() {
         {/* CEO featured */}
         <div className="mb-8 flex flex-col lg:flex-row gap-0 overflow-hidden border border-yellow-500/20 group"
           style={{ background: 'var(--black-3)' }}>
-          <div className="lg:w-80 h-64 sm:h-72 lg:h-auto bg-[#0a0a0a] flex items-center justify-center overflow-hidden cursor-pointer" onClick={() => setSelectedImage({ src: team[0].img, alt: team[0].name })}>
+          <div className="image-frame-surface lg:w-80 h-64 sm:h-72 lg:h-auto flex items-center justify-center overflow-hidden cursor-pointer" onClick={() => setSelectedImage({ src: team[0].img, alt: team[0].name })}>
             <img
               src={team[0].img}
               alt={team[0].name}
@@ -142,7 +142,7 @@ export default function Team() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           {team.slice(1).map(({ name, role, icon: Icon, img, responsibilities }) => (
             <div key={name} className="card-dark overflow-hidden group">
-              <div className="h-60 sm:h-64 bg-[#0a0a0a] flex items-center justify-center overflow-hidden cursor-pointer" onClick={() => setSelectedImage({ src: img, alt: name })}>
+              <div className="image-frame-surface h-60 sm:h-64 flex items-center justify-center overflow-hidden cursor-pointer" onClick={() => setSelectedImage({ src: img, alt: name })}>
                 <img
                   src={img}
                   alt={name}

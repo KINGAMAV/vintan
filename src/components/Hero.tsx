@@ -5,7 +5,8 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center overflow-hidden bg-[#080808]"
+      className="relative min-h-screen flex items-center overflow-hidden"
+      style={{ background: 'var(--black)' }}
     >
       {/* Background */}
       <div className="absolute inset-0">
@@ -15,8 +16,8 @@ export default function Hero() {
           className="w-full h-full object-cover object-center opacity-40"
         />
 
-        <div className="absolute inset-0 bg-gradient-to-r from-[#080808] via-[#080808]/90 to-[#080808]/50" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-transparent to-[#080808]/40" />
+        <div className="hero-grad-x absolute inset-0" />
+        <div className="hero-grad-y absolute inset-0" />
       </div>
 
       {/* Decorative elements */}
@@ -123,7 +124,7 @@ export default function Hero() {
             <div className="relative mt-12 lg:hidden">
               <div className="absolute -inset-2 border border-[#C9A227]/20" />
 
-              <div className="relative bg-[#0a0a0a] overflow-hidden">
+              <div className="image-frame-surface relative overflow-hidden">
                 <img
                   src={NetworkImage}
                   alt="Vintana Agency international network"
@@ -131,7 +132,7 @@ export default function Hero() {
                   style={{ filter: 'grayscale(20%) contrast(1.1)' }}
                 />
 
-                <div className="p-5 bg-[#0c0c0c] border-t border-[#C9A227]/20">
+                <div className="hero-card-caption p-5 border-t border-[#C9A227]/20">
                   <div className="flex items-center gap-2 text-[#D8B84E] text-[10px] tracking-[0.2em] uppercase mb-2">
                     <Globe2 size={14} />
                     International Network
@@ -192,7 +193,7 @@ export default function Hero() {
               <div className="absolute -inset-6 border border-[#C9A227]/10" />
 
               {/* Image */}
-              <div className="relative bg-[#0a0a0a] overflow-hidden">
+              <div className="image-frame-surface relative overflow-hidden">
                 <img
                   src={NetworkImage}
                   alt="Vintana Agency international network"
@@ -200,7 +201,7 @@ export default function Hero() {
                   style={{ filter: 'grayscale(20%) contrast(1.1)' }}
                 />
 
-                <div className="p-7 pb-10 bg-[#0c0c0c] border-t border-[#C9A227]/20">
+                <div className="hero-card-caption p-7 pb-10 border-t border-[#C9A227]/20">
                   <div className="flex items-center gap-2 text-[#D8B84E] text-xs tracking-[0.2em] uppercase mb-3">
                     <Globe2 size={15} />
                     International Network
@@ -215,7 +216,7 @@ export default function Hero() {
               </div>
 
               {/* Floating label */}
-              <div className="absolute -bottom-5 -left-8 bg-[#111111] border border-[#C9A227]/30 px-5 py-4 shadow-2xl">
+              <div className="hero-floating-badge absolute -bottom-5 -left-8 border border-[#C9A227]/30 px-5 py-4 shadow-2xl">
                 <div className="text-[#C9A227] text-[10px] tracking-[0.2em] uppercase mb-1">
                   Beyond Borders
                 </div>
